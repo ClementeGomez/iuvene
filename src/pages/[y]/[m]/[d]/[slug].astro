@@ -1,0 +1,66 @@
+---
+import Base from '../../../../layouts/Base.astro';
+import PageHero from '../../../../components/PageHero.astro';
+import Faqs from '../../../../components/Faqs.astro';
+import Icon from '../../../../components/Icon.astro';
+import Photo from '../../../../components/Photo.astro';
+import { site } from '../../../../data/site';
+import { posts, postDisclaimer, type Post } from '../../../../data/posts';
+
+export function getStaticPaths() {
+  return posts.map((p) => {
+    const [, y, m, d, slug] = p.path.split('/');
+    return { params: { y, m, d, slug }, props: { p } };
+  });
+}
+const { p } = Astro.props as { p: Post };
+const fmt = (d: string) => new Date(d + 'T12:00').toLocaleDateString('es-MX', { day: 'numeric', month: 'long', year: 'numeric' });
+const others = posts.filter((x) => x.path !== p.path && x.readable).slice(0, 3);
+const ld = { '@context': 'https://schema.org', '@type': 'BlogPosting', headline: p.title, datePublished: p.date, dateModified: p.updated ?? p.date, author: { '@type': 'Person', name: p.author }, image: p.img };
+---
+<Base title={`${p.title} | Blog Iuvene`} description={p.excerpt} image={p.img} jsonLd={ld}>
+  <PageHero eyebrow="Blog" title={p.title} crumbs={[{ href: '/blog/', label: 'Blog' }]}>
+    <p class="meta">{p.author} · {fmt(p.date)}{p.updated && p.updated !== p.date && <> · actualizado {fmt(p.updated)}</>}</p>
+  </PageHero>
+  <section class="section tight">
+    <div class="wrap art">
+      {p.img && <Photo src={p.img} alt={p.title} ratio="16/7" class="cover" />}
+      <p class="lead ex">{p.excerpt}</p>
+      {!p.readable && (
+        <p class="notice"><strong>Artículo en migración.</strong> El texto de este artículo no se pudo trasladar automáticamente desde el sitio actual; debe copiarse antes de publicar.</p>
+      )}
+      {p.sections.map((s) => (
+        <>
+          <h2>{s.h}</h2>
+          {s.p?.map((t) => <p>{t}</p>)}
+          {s.list && <ul class="list-check">{s.list.map((l) => <li>{l}</li>)}</ul>}
+        </>
+      ))}
+      {p.faqs && (<><h2>Preguntas frecuentes</h2><Faqs faqs={p.faqs} /></>)}
+      <div class="cta card">
+        <div><h3>¿Quieres saber si es para ti?</h3><p class="muted">Agenda tu valoración de $500 MXN, abonable a tu tratamiento.</p></div>
+        <a class="btn btn-primary" href={site.whatsapp} target="_blank" rel="noopener"><Icon name="wa" /> Agendar</a>
+      </div>
+      <p class="disclaimer">{postDisclaimer}</p>
+      {others.length > 0 && (
+        <nav class="more-posts">
+          <h4>Sigue leyendo</h4>
+          {others.map((o) => <a href={o.path}>{o.title} <Icon name="arrow" size={16} /></a>)}
+        </nav>
+      )}
+    </div>
+  </section>
+</Base>
+<style>
+  .meta { color: var(--muted); font-size: .92rem; margin-top: 1rem; }
+  .art { max-width: 760px; }
+  .art :global(.cover) { margin-bottom: 2.5rem; }
+  .ex { font-size: 1.3rem; font-family: var(--serif); color: var(--mocha); }
+  h2 { font-size: 2rem; margin: 2.6rem 0 1rem; }
+  .cta { display: flex; justify-content: space-between; align-items: center; gap: 1.5rem; margin: 3rem 0 1.5rem; background: var(--sand); flex-wrap: wrap; }
+  .cta h3, .cta p { margin: 0; }
+  .more-posts { margin-top: 3rem; border-top: 1px solid var(--line); padding-top: 1.5rem; display: flex; flex-direction: column; }
+  .more-posts h4 { font: 700 .72rem/1 var(--sans); letter-spacing: .2em; text-transform: uppercase; color: var(--clay); margin-bottom: .6rem; }
+  .more-posts a { display: flex; justify-content: space-between; gap: 1rem; text-decoration: none; padding: .9rem 0; border-bottom: 1px solid var(--line); font: 400 1.2rem/1.3 var(--serif); }
+  .more-posts a:hover { color: var(--clay); }
+</style>

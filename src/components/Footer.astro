@@ -1,0 +1,71 @@
+---
+import { site } from '../data/site';
+import { categories, byCategory } from '../data/treatments';
+import Logo from './Logo.astro';
+import Icon from './Icon.astro';
+const year = new Date().getFullYear();
+---
+<footer class="ftr bg-ink">
+  <div class="wrap">
+    <div class="cta-band">
+      <h2>Clínica Iuvene <em>Mazatlán</em></h2>
+      <p>Valoración de ${site.valoracion} MXN, abonable.</p>
+      <a class="btn btn-light" href={site.whatsapp} target="_blank" rel="noopener"><Icon name="wa" /> Escríbenos por WhatsApp</a>
+    </div>
+    <div class="cols">
+      <div class="brand">
+        <Logo />
+        <p>Clínica de medicina estética en Palos Prietos, Mazatlán, a cargo de la {site.doctor}.</p>
+        <div class="soc">
+          <a href={site.social.instagram} target="_blank" rel="noopener" aria-label="Instagram"><Icon name="ig" /></a>
+          <a href={site.social.facebook} target="_blank" rel="noopener" aria-label="Facebook"><Icon name="fb" /></a>
+        </div>
+      </div>
+      {categories.slice(0, 2).map((c) => (
+        <div>
+          <h4>{c.name}</h4>
+          <ul>{byCategory(c.id).slice(0, 7).map((t) => <li><a href={`/${t.slug}/`}>{t.name}</a></li>)}</ul>
+        </div>
+      ))}
+      <div>
+        <h4>Visítanos</h4>
+        <ul class="info">
+          <li><Icon name="pin" size={16} /><a href={site.mapsUrl} target="_blank" rel="noopener">{site.address.street}, {site.address.colony}, C.P. {site.address.zip}, {site.address.city}, Sin.</a></li>
+          <li><Icon name="clock" size={16} /><span>{site.hours.map((h) => <>{h.days}: {h.time}<br /></>)}</span></li>
+          <li><Icon name="phone" size={16} /><a href={site.tel}>{site.phone}</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="legal">
+      <span>© {year} Clínica Iuvene Mazatlán</span>
+      <span><a href="/aviso-de-privacidad/">Aviso de privacidad</a> · <a href="/en/">English</a> · <a href="/blog/">Blog</a></span>
+    </div>
+    <p class="disc">{site.disclaimer}</p>
+  </div>
+</footer>
+<a class="wa-float" href={site.whatsapp} target="_blank" rel="noopener" aria-label="Escríbenos por WhatsApp"><Icon name="wa" size={28} /></a>
+<style>
+  .ftr { padding: 5rem 0 2rem; }
+  .cta-band { text-align: center; padding-bottom: 4rem; border-bottom: 1px solid rgba(255,255,255,.12); }
+  .cta-band h2 { font-size: clamp(2.2rem, 5vw, 3.8rem); }
+  .cta-band h2 em { color: var(--blush); }
+  .cta-band p { color: #cfc3da; margin-bottom: 1.8rem; }
+  .cols { display: grid; grid-template-columns: 1.3fr 1fr 1fr 1.3fr; gap: 2.5rem; padding: 3.5rem 0; }
+  .brand p { color: #cfc3da; font-size: .95rem; margin-top: 1rem; max-width: 30ch; }
+  h4 { font: 700 .75rem/1 var(--sans); letter-spacing: .2em; text-transform: uppercase; color: var(--blush); margin-bottom: 1.2rem; }
+  ul { list-style: none; padding: 0; margin: 0; display: grid; gap: .55rem; font-size: .95rem; }
+  ul a { text-decoration: none; color: #e8e0ef; }
+  ul a:hover { color: #fff; text-decoration: underline; }
+  .info li { display: grid; grid-template-columns: 18px 1fr; gap: .7rem; color: #e8e0ef; }
+  .info :global(svg) { margin-top: .25rem; color: var(--blush); }
+  .soc { display: flex; gap: .7rem; }
+  .soc a { width: 42px; height: 42px; border: 1px solid rgba(255,255,255,.2); border-radius: 50%; display: grid; place-items: center; }
+  .soc a:hover { background: var(--clay); border-color: var(--clay); }
+  .legal { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 1rem; font-size: .85rem; color: #b3a6c0; border-top: 1px solid rgba(255,255,255,.12); padding-top: 1.5rem; }
+  .legal a { color: #e8e0ef; }
+  .disc { font-size: .78rem; color: #968aa3; margin-top: 1rem; }
+  .wa-float { position: fixed; right: 1.2rem; bottom: 1.2rem; z-index: 60; width: 60px; height: 60px; border-radius: 50%; background: var(--wa); color: #fff; display: grid; place-items: center; box-shadow: 0 12px 30px -8px rgba(18,140,126,.55); transition: transform .2s; }
+  .wa-float:hover { transform: scale(1.07); }
+  @media (max-width: 900px) { .cols { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 560px) { .cols { grid-template-columns: 1fr; } }
+</style>

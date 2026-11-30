@@ -1,0 +1,144 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import Icon from '../components/Icon.astro';
+import Faqs from '../components/Faqs.astro';
+import TreatmentCard from '../components/TreatmentCard.astro';
+import Visit from '../components/Visit.astro';
+import { site } from '../data/site';
+import { treatments, categories, bySlug, byCategory, type Treatment } from '../data/treatments';
+
+export function getStaticPaths() {
+  return treatments.map((t) => ({ params: { slug: t.slug }, props: { t } }));
+}
+const { t } = Astro.props as { t: Treatment };
+const cat = categories.find((c) => c.id === t.category)!;
+const related = (t.related?.map(bySlug).filter(Boolean) as Treatment[]) ?? [];
+const fallbackRelated = related.length ? related : byCategory(t.category).filter((x) => x.slug !== t.slug).slice(0, 3);
+const desc = `${t.short} ${t.title} en Clínica Iuvene, Palos Prietos, Mazatlán. Valoración médica $500 MXN abonable.`;
+---
+<Base title={`${t.title} | Clínica Iuvene Mazatlán`} description={desc}>
+  <PageHero eyebrow={cat.name} title={t.title} lead={t.short} crumbs={[{ href: '/tratamientos/', label: 'Tratamientos' }, { href: `/tratamientos/#${cat.id}`, label: cat.name }]}>
+    <div class="hb">
+      <a class="btn btn-primary" href={site.waFor(t.name)} target="_blank" rel="noopener"><Icon name="wa" /> Preguntar por {t.name}</a>
+      <span class="chip"><Icon name="wallet" size={16} /> Valoración $500 MXN abonable</span>
+    </div>
+  </PageHero>
+
+  {t.facts && (
+    <section class="facts-wrap">
+      <div class="wrap facts">
+        {t.facts.map((f) => <div><span>{f.label}</span><strong>{f.value}</strong></div>)}
+      </div>
+    </section>
+  )}
+
+  <section class="section tight">
+    <div class="wrap body">
+      <article class="main">
+        {t.intro.map((p) => <p class="intro">{p}</p>)}
+
+        {t.status === 'pendiente' && (
+          <p class="notice"><strong>Contenido pendiente.</strong> La ficha completa de este tratamiento aún no está disponible. Escríbenos por WhatsApp y te damos toda la información en tu valoración.</p>
+        )}
+
+        {t.benefits && (<><h2>Beneficios</h2><ul class="list-check">{t.benefits.map((b) => <li>{b}</li>)}</ul></>)}
+
+        {t.zones && (<><h2>Zonas que se pueden tratar</h2><div class="zones">{t.zones.map((z) => <span class="chip">{z}</span>)}</div></>)}
+
+        {t.extra?.map((e) => (<><h2>{e.title}</h2><ul class="list-check">{e.items.map((i) => <li>{i}</li>)}</ul></>))}
+
+        {t.steps && (
+          <>
+            <h2>¿Cómo es el procedimiento?</h2>
+            <ol class="steps">{t.steps.map((s, i) => <li><span>{i + 1}</span><p>{s}</p></li>)}</ol>
+          </>
+        )}
+
+        {t.care && (<><h2>Cuidados</h2><ul class="list-check">{t.care.map((c) => <li>{c}</li>)}</ul></>)}
+
+        {t.contraindications && (
+          <div class="contra">
+            <h3>No se recomienda en caso de</h3>
+            <ul>{t.contraindications.map((c) => <li>{c}</li>)}</ul>
+          </div>
+        )}
+
+        {t.faqs && t.faqs.length > 0 && (<><h2>Preguntas frecuentes</h2><Faqs faqs={t.faqs} /></>)}
+
+        <p class="disclaimer">{site.disclaimer}</p>
+      </article>
+
+      <aside class="side">
+        <div class="sticky">
+          <div class="card book">
+            <span class="eyebrow">Agenda</span>
+            <h3>Valoración médica</h3>
+            <p class="price">$500 <small>MXN</small></p>
+            <p class="muted">Se abona al 100 % a tu tratamiento si decides realizarlo.</p>
+            <a class="btn btn-primary" href={site.waFor(t.name)} target="_blank" rel="noopener"><Icon name="wa" /> WhatsApp</a>
+            <a class="btn btn-ghost" href={site.tel}><Icon name="phone" /> {site.phone}</a>
+            <ul class="mini">
+              <li><Icon name="clock" size={16} /> L–V 10–18 h · Sáb 10–14 h</li>
+              <li><Icon name="pin" size={16} /> {site.address.street}, Palos Prietos</li>
+            </ul>
+          </div>
+          <nav class="card others" aria-label={cat.name}>
+            <h4>{cat.name}</h4>
+            {byCategory(t.category).map((x) => <a href={`/${x.slug}/`} aria-current={x.slug === t.slug ? 'page' : undefined}>{x.name}</a>)}
+          </nav>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  {fallbackRelated.length > 0 && (
+    <section class="section tight bg-sand">
+      <div class="wrap">
+        <span class="eyebrow">Tratamientos relacionados</span>
+        <div class="grid rel">{fallbackRelated.map((r) => <TreatmentCard t={r} />)}</div>
+      </div>
+    </section>
+  )}
+
+  <Visit />
+</Base>
+<style>
+  .hb { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem; margin-top: 1.5rem; }
+  .facts-wrap { background: var(--ink); color: var(--ivory); }
+  .facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); }
+  .facts div { padding: 1.6rem 1.2rem; border-left: 1px solid rgba(255,255,255,.12); }
+  .facts div:first-child { border-left: 0; padding-left: 0; }
+  .facts span { display: block; font-size: .72rem; letter-spacing: .18em; text-transform: uppercase; color: var(--blush); margin-bottom: .35rem; }
+  .facts strong { font: 400 1.5rem/1.1 var(--serif); }
+  .body { display: grid; grid-template-columns: 1fr 340px; gap: 4rem; align-items: start; }
+  .main h2 { font-size: 2rem; margin: 2.8rem 0 1.2rem; }
+  .intro { font-size: 1.15rem; }
+  .intro:first-child::first-letter { font: 400 3.6rem/.8 var(--serif); float: left; margin: .35rem .6rem 0 0; color: var(--clay); }
+  .zones { display: flex; flex-wrap: wrap; gap: .5rem; }
+  .steps { list-style: none; padding: 0; margin: 0; display: grid; gap: .8rem; }
+  .steps li { display: flex; gap: 1rem; align-items: start; background: var(--white); border: 1px solid var(--line); border-radius: 16px; padding: 1rem 1.2rem; }
+  .steps span { flex: none; width: 34px; height: 34px; border-radius: 50%; background: var(--blush); display: grid; place-items: center; font: italic 400 1rem/1 var(--serif); color: var(--mocha); }
+  .steps p { margin: .25rem 0 0; }
+  .contra { margin-top: 2.5rem; padding: 1.5rem 1.7rem; border-radius: var(--radius); background: #f8eefc; border: 1px solid #e7d4f1; }
+  .contra h3 { font-size: 1.2rem; }
+  .contra ul { margin: 0; padding-left: 1.2rem; color: var(--mocha); }
+  .disclaimer { margin-top: 3rem; }
+  .sticky { position: sticky; top: 140px; display: grid; gap: 1.2rem; }
+  .book { display: flex; flex-direction: column; gap: .7rem; }
+  .book .eyebrow { margin-bottom: 0; }
+  .book h3 { margin: 0; }
+  .price { font: 400 3rem/1 var(--serif); margin: .3rem 0 0; }
+  .price small { font: 600 .9rem var(--sans); color: var(--muted); }
+  .book .btn { justify-content: center; }
+  .mini { list-style: none; padding: .8rem 0 0; margin: .4rem 0 0; border-top: 1px solid var(--line); display: grid; gap: .5rem; font-size: .85rem; color: var(--muted); }
+  .mini li { display: flex; gap: .5rem; align-items: center; }
+  .others { display: flex; flex-direction: column; padding: 1.4rem 1.6rem; }
+  .others h4 { font: 700 .72rem/1 var(--sans); letter-spacing: .2em; text-transform: uppercase; color: var(--clay); margin-bottom: .8rem; }
+  .others a { text-decoration: none; padding: .45rem 0; font-size: .93rem; color: var(--mocha); border-bottom: 1px solid var(--line); }
+  .others a:last-child { border: 0; }
+  .others a[aria-current] { color: var(--clay); font-weight: 700; }
+  .rel { grid-template-columns: repeat(3, 1fr); }
+  @media (max-width: 980px) { .body { grid-template-columns: 1fr; } .sticky { position: static; } .rel { grid-template-columns: 1fr; } }
+  @media (max-width: 560px) { .facts div { border-left: 0; padding-left: 0; } }
+</style>

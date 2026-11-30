@@ -1,0 +1,63 @@
+---
+import { site } from '../data/site';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import '../styles/fonts.css';
+import '../styles/global.css';
+
+interface Props { title?: string; description?: string; image?: string; lang?: string; jsonLd?: object }
+const {
+  title = 'Clínica Estética en Mazatlán | Iuvene · Dra. Mildred Sánchez',
+  description = site.description,
+  image = site.img.fachadaGrande,
+  lang = 'es-MX',
+  jsonLd,
+} = Astro.props;
+const canonical = new URL(Astro.url.pathname, Astro.site);
+const clinic = {
+  '@context': 'https://schema.org',
+  '@type': 'MedicalClinic',
+  name: site.fullName,
+  url: site.url,
+  image: site.img.fachadaGrande,
+  logo: site.img.logo,
+  telephone: site.phoneIntl,
+  priceRange: '$$',
+  medicalSpecialty: 'Dermatology',
+  address: { '@type': 'PostalAddress', streetAddress: site.address.street + ', ' + site.address.colony, postalCode: site.address.zip, addressLocality: 'Mazatlán', addressRegion: 'Sinaloa', addressCountry: 'MX' },
+  openingHours: ['Mo-Fr 10:00-18:00', 'Sa 10:00-14:00'],
+  sameAs: [site.social.instagram, site.social.facebook],
+};
+---
+<!doctype html>
+<html lang={lang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" href={site.img.favicon} />
+    <meta name="theme-color" content="#0c7a74" />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content={lang === 'en' ? 'en_US' : 'es_MX'} />
+    <meta property="og:site_name" content="Iuvene" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={image} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preload" href="/fonts/fraunces-normal-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <script type="application/ld+json" set:html={JSON.stringify(clinic)} />
+    {jsonLd && <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />}
+  </head>
+  <body>
+    <Header />
+    <main><slot /></main>
+    <Footer />
+    <script>
+      const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -8% 0px' });
+      document.querySelectorAll('.reveal').forEach((el) => io.observe(el));
+    </script>
+  </body>
+</html>

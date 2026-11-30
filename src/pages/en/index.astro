@@ -1,0 +1,65 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+import Icon from '../../components/Icon.astro';
+import Faqs from '../../components/Faqs.astro';
+import { site } from '../../data/site';
+const wa = 'https://api.whatsapp.com/send?phone=526692761466&text=' + encodeURIComponent("Hi, I'd like to book an assessment at Iuvene.");
+const blocks = [
+  { t: 'Hyaluronic acid fillers & lip augmentation', d: 'Medical-grade hyaluronic acid to restore volume, define lips and soften deep nasolabial folds or under-eye hollows, keeping natural proportions and movement.', items: ['Lip augmentation and definition', 'Facial balancing: cheeks, jawline, chin and smile lines', 'Under-eye refresh, adjusted after checking skin thickness'], href: '/rellenos-con-acido-hialuronico/' },
+  { t: 'PDO thread lift (non-surgical facelift)', d: 'Absorbable polydioxanone threads gently lift mild to moderate laxity on the jawline, cheeks and neck while stimulating collagen. Outpatient, no incisions.', items: ['Barbed threads for contouring', 'Smooth threads for skin firmness'], href: '/lifting-con-hilos-pdo/' },
+  { t: 'HIFU focused ultrasound skin tightening', d: 'Reaches deep skin layers without needles or cuts to stimulate new collagen on face, jawline, double chin and neck.', items: [], href: '/hifu-lifting/' },
+  { t: 'Profhilo bio-remodeling & skin boosters', d: 'Firmer, hydrated, luminous skin without adding facial volume, using high-purity hyaluronic acid and biostimulating skin boosters.', items: [], href: '/profhilo/' },
+  { t: 'Hollywood Carbon Peel, microneedling & medical facials', d: 'Great before an event or during your stay in Mazatlán.', items: ['Hollywood Carbon Peel: laser + activated carbon for brighter tone and finer pores', 'Dermapen microneedling: texture, acne scars and fine lines', 'Deep cleansing, chemical peels and dermaplaning for sun-exposed or sensitive skin'], href: '/hollywood-peel/' },
+];
+const faqs = [
+  { q: 'How much is the initial medical assessment?', a: '$500 MXN, 100% credited toward your treatment if you go ahead.' },
+  { q: 'Where is Clínica Iuvene?', a: 'Dr. Rafael Domínguez 406, Palos Prietos, C.P. 82010, Mazatlán, Sinaloa — a few minutes from the Malecón, the Historic Center and the Golden Zone.' },
+  { q: 'Can tourists and snowbirds get treated during a short stay?', a: 'Yes. Most non-surgical procedures (fillers, PDO threads, HIFU, Profhilo and Hollywood Peel) are outpatient with little or no downtime.' },
+  { q: 'Do I need surgery to lift my face or define contours?', a: 'No. We focus on non-surgical aesthetic medicine: absorbable PDO threads, HIFU, hyaluronic acid fillers and biostimulators tailored to your anatomy.' },
+  { q: 'How do I book?', a: 'Message us on WhatsApp at +52 669 276 1466 or call during opening hours (Mon–Fri 10:00–18:00, Sat 10:00–14:00).' },
+  { q: 'Who performs the treatments?', a: 'Dr. Mildred Sánchez and trained medical staff, following strict hygiene and clinical safety protocols.' },
+];
+---
+<Base lang="en" title="Aesthetic Clinic in Mazatlán — Treatments & Appointments | Iuvene" description="Non-surgical aesthetic medicine in Palos Prietos, Mazatlán: fillers, PDO threads, HIFU, Profhilo and medical facials with Dr. Mildred Sánchez. $500 MXN assessment, 100% credited.">
+  <PageHero eyebrow="English · Aesthetic clinic in Mazatlán" title="Aesthetic Clinic in Mazatlán — Treatments &amp; Appointments" lead="Dr. Mildred Sánchez and her medical team design personalized plans for natural facial rejuvenation, balanced contours and radiant skin.">
+    <div class="hb">
+      <a class="btn btn-primary" href={wa} target="_blank" rel="noopener"><Icon name="wa" /> Book on WhatsApp</a>
+      <span class="chip"><Icon name="wallet" size={16} /> $500 MXN assessment · 100% credited</span>
+    </div>
+  </PageHero>
+  <section class="section tight">
+    <div class="wrap grid eg">
+      {blocks.map((b) => (
+        <a class="card reveal" href={b.href}>
+          <h2>{b.t}</h2>
+          <p class="muted">{b.d}</p>
+          {b.items.length > 0 && <ul class="list-check">{b.items.map((i) => <li>{i}</li>)}</ul>}
+        </a>
+      ))}
+    </div>
+  </section>
+  <section class="section bg-sand">
+    <div class="wrap fg">
+      <div><h2>Frequently Asked Questions</h2>
+        <ul class="vi">
+          <li><Icon name="pin" size={18} /> {site.address.street}, {site.address.colony}, C.P. {site.address.zip}, Mazatlán, Sinaloa</li>
+          <li><Icon name="clock" size={18} /> Mon–Fri 10:00–18:00 · Sat 10:00–14:00</li>
+          <li><Icon name="phone" size={18} /> <a href={site.tel}>{site.phoneIntl}</a></li>
+        </ul>
+      </div>
+      <Faqs faqs={faqs} />
+    </div>
+    <p class="wrap disclaimer" style="margin-top:2rem">Every aesthetic procedure requires an in-person medical assessment. Results vary from person to person; this information does not replace a medical consultation.</p>
+  </section>
+</Base>
+<style>
+  .hb { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem; margin-top: 1.5rem; }
+  .eg { grid-template-columns: repeat(2, 1fr); }
+  .eg a:first-child { grid-row: span 2; }
+  .eg h2 { font-size: 1.7rem; }
+  .fg { display: grid; grid-template-columns: .8fr 1.2fr; gap: 4rem; }
+  .vi { list-style: none; padding: 0; display: grid; gap: .8rem; color: var(--mocha); }
+  .vi li { display: flex; gap: .6rem; align-items: start; }
+  @media (max-width: 900px) { .eg, .fg { grid-template-columns: 1fr; } .eg a:first-child { grid-row: auto; } }
+</style>

@@ -1,0 +1,35 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+import TreatmentCard from '../../components/TreatmentCard.astro';
+import Visit from '../../components/Visit.astro';
+import { categories, byCategory, treatments } from '../../data/treatments';
+---
+<Base title="Tratamientos de medicina estética en Mazatlán | Clínica Iuvene" description={`${treatments.length} tratamientos faciales, de piel, masajes y corporales en Clínica Iuvene, Palos Prietos, Mazatlán.`}>
+  <PageHero eyebrow="Tratamientos" title="Tratamientos" lead={`${treatments.length} tratamientos en cuatro áreas. Todos inician con una valoración médica de $500 MXN, abonable a tu tratamiento.`} crumbs={[{ href: '/tratamientos/', label: 'Tratamientos' }]}>
+    <nav class="jump">{categories.map((c) => <a class="chip" href={`#${c.id}`}>{c.name} · {byCategory(c.id).length}</a>)}</nav>
+  </PageHero>
+  {categories.map((c, i) => (
+    <section class:list={['section tight', { 'bg-sand': i % 2 === 1 }]} id={c.id}>
+      <div class="wrap">
+        <div class="ch">
+          <h2>{c.name}</h2>
+          <p class="lead">{c.blurb}</p>
+        </div>
+        <div class="grid g">{byCategory(c.id).map((t, k) => <TreatmentCard t={t} index={k} />)}</div>
+      </div>
+    </section>
+  ))}
+  <Visit />
+</Base>
+<style>
+  .jump { display: flex; flex-wrap: wrap; gap: .6rem; margin-top: 1.5rem; }
+  .jump a { text-decoration: none; }
+  .jump a:hover { background: var(--blush); }
+  .ch { display: flex; justify-content: space-between; align-items: end; gap: 2rem; flex-wrap: wrap; margin-bottom: 2rem; }
+  .ch h2, .ch p { margin: 0; }
+  section[id] { scroll-margin-top: 120px; }
+  .g { grid-template-columns: repeat(4, 1fr); }
+  @media (max-width: 1040px) { .g { grid-template-columns: repeat(2, 1fr); } }
+  @media (max-width: 560px) { .g { grid-template-columns: 1fr; } }
+</style>

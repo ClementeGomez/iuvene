@@ -1,0 +1,37 @@
+---
+import { site } from '../data/site';
+import Icon from './Icon.astro';
+---
+<section class="section visit" id="contacto">
+  <div class="wrap grid vg">
+    <div class="reveal">
+      <span class="eyebrow">Contacto</span>
+      <h2>Agenda tu Valoración de Medicina Estética en <em>Mazatlán</em></h2>
+      <ul class="vinfo">
+        <li><span class="ic"><Icon name="pin" /></span><div><strong>Dirección</strong><a href={site.mapsUrl} target="_blank" rel="noopener">{site.address.street}, {site.address.colony}, C.P. {site.address.zip}, {site.address.city}, {site.address.state}</a></div></li>
+        <li><span class="ic"><Icon name="clock" /></span><div><strong>Horario · {site.hoursNote.toLowerCase()}</strong>{site.hours.map((h) => <span>{h.days}: {h.time} h</span>)}</div></li>
+        <li><span class="ic"><Icon name="phone" /></span><div><strong>Teléfono y WhatsApp</strong><a href={site.tel}>{site.phone}</a></div></li>
+      </ul>
+      <div class="btns">
+        <a class="btn btn-primary" href={site.whatsapp} target="_blank" rel="noopener"><Icon name="wa" /> Escribir por WhatsApp</a>
+        <a class="btn btn-ghost" href={site.mapsUrl} target="_blank" rel="noopener"><Icon name="pin" /> Ver en Google Maps</a>
+      </div>
+    </div>
+    <div class="map reveal">
+      <iframe title="Mapa de Clínica Iuvene" src={site.mapsEmbed} loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+    </div>
+  </div>
+</section>
+<style>
+  .vg { grid-template-columns: 1fr 1fr; gap: 4rem; align-items: center; }
+  .vinfo { list-style: none; padding: 0; margin: 2rem 0; display: grid; gap: 1.3rem; }
+  .vinfo li { display: flex; gap: 1rem; }
+  .vinfo div { display: flex; flex-direction: column; }
+  .vinfo strong { font-size: .78rem; letter-spacing: .14em; text-transform: uppercase; color: var(--clay); margin-bottom: .2rem; }
+  .vinfo a { text-decoration: none; }
+  .ic { flex: none; width: 46px; height: 46px; border-radius: 50%; background: var(--white); border: 1px solid var(--line); display: grid; place-items: center; color: var(--mocha); }
+  .btns { display: flex; gap: .8rem; flex-wrap: wrap; }
+  .map { border-radius: var(--radius); overflow: hidden; min-height: 460px; background: linear-gradient(140deg, var(--blush), var(--sand)); box-shadow: var(--shadow); }
+  .map iframe { width: 100%; height: 100%; min-height: 460px; border: 0; display: block; }
+  @media (max-width: 900px) { .vg { grid-template-columns: 1fr; gap: 2.5rem; } .map, .map iframe { min-height: 340px; } }
+</style>

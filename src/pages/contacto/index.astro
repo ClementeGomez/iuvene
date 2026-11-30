@@ -1,0 +1,26 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+import Icon from '../../components/Icon.astro';
+import Visit from '../../components/Visit.astro';
+import { site } from '../../data/site';
+---
+<Base title="Contacto y citas | Clínica Iuvene Mazatlán" description="Agenda tu valoración en Clínica Iuvene: Dr. Rafael Domínguez 406, Palos Prietos, Mazatlán. WhatsApp 669 276 1466. Valoración $500 abonable.">
+  <PageHero eyebrow="Contacto" title="Contacto y Citas" crumbs={[{ href: '/contacto/', label: 'Contacto' }]}>
+    <div class="cc">
+      <a class="card c" href={site.whatsapp} target="_blank" rel="noopener"><Icon name="wa" size={28} /><strong>WhatsApp</strong><span>{site.phone}</span></a>
+      <a class="card c" href={site.tel}><Icon name="phone" size={28} /><strong>Llámanos</strong><span>{site.phone}</span></a>
+      <a class="card c" href={site.social.instagram} target="_blank" rel="noopener"><Icon name="ig" size={28} /><strong>Instagram</strong><span>@iuvenemzt</span></a>
+      <a class="card c" href={site.social.facebook} target="_blank" rel="noopener"><Icon name="fb" size={28} /><strong>Facebook</strong><span>/iuvenemzt</span></a>
+    </div>
+  </PageHero>
+  <Visit />
+</Base>
+<style>
+  .cc { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; margin-top: 2.5rem; }
+  .c { display: flex !important; flex-direction: column; gap: .3rem; }
+  .c :global(svg) { color: var(--clay); margin-bottom: .6rem; }
+  .c strong { font: 400 1.3rem/1.2 var(--serif); }
+  .c span { color: var(--muted); font-size: .92rem; }
+  @media (max-width: 900px) { .cc { grid-template-columns: 1fr 1fr; } }
+</style>

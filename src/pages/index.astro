@@ -1,0 +1,350 @@
+---
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+import Photo from '../components/Photo.astro';
+import TreatmentCard from '../components/TreatmentCard.astro';
+import Faqs from '../components/Faqs.astro';
+import Visit from '../components/Visit.astro';
+import { site, testimonials } from '../data/site';
+import { treatments, categories, byCategory, bySlug } from '../data/treatments';
+import { posts } from '../data/posts';
+
+const facial = treatments.filter((t) => t.category === 'facial' && t.featured && t.slug !== 'rejuvenecimiento-con-toxina-botulinica');
+const piel = treatments.filter((t) => t.category === 'piel' && t.featured);
+const toxina = bySlug('rejuvenecimiento-con-toxina-botulinica')!;
+const latest = posts.filter((p) => p.readable).slice(0, 3);
+const marquee = treatments.filter((t) => t.featured).map((t) => t.name);
+
+const specialties = [
+  {
+    title: 'Líneas de Expresión y Rejuvenecimiento Facial',
+    text: 'Opciones no quirúrgicas para suavizar arrugas de frente, entrecejo y patas de gallo.',
+    img: site.img.rejuvenecimiento,
+    href: '/lineas-de-expresion/',
+  },
+  {
+    title: 'Armonización Facial, Relleno de Labios y Ácido Hialurónico',
+    text: 'Labios, surcos y ojeras; bioestimulación con Profhilo; hilos tensores PDO y rinomodelación sin cirugía.',
+    img: site.img.armonizacion,
+    href: '/rellenos-con-acido-hialuronico/',
+  },
+  {
+    title: 'Limpieza Facial Profunda, Hollywood Peel y Dermapen',
+    text: 'Láser de carbón, microneedling, limpieza para acné y piel grasa, peeling médico y despigmentación.',
+    img: site.img.cuidadoPiel,
+    href: '/limpieza-facial-profunda/',
+  },
+];
+
+const steps = [
+  { t: 'Escríbenos', d: 'Por WhatsApp te orientamos sobre qué tratamiento podría ser ideal para ti y agendamos tu cita.' },
+  { t: 'Valoración médica', d: 'Revisamos piel, proporciones y objetivos. Cuesta $500 MXN, abonables al 100 % a tu tratamiento.' },
+  { t: 'Plan a tu medida', d: 'Te explicamos opciones, sesiones, cuidados y costo. Sin compromiso: decides con toda la información.' },
+  { t: 'Acompañamiento', d: 'Atención directa por WhatsApp antes y después de cada cita, con revisión cuando el tratamiento lo requiere.' },
+];
+
+const faqs = [
+  { q: '¿Cuánto cuesta la valoración?', a: '$500 MXN. Se abona al 100 % al tratamiento que elijas si decides realizarlo en la clínica.' },
+  { q: '¿Los tratamientos requieren cirugía?', a: 'No. Trabajamos medicina estética no quirúrgica; en la mayoría de los casos retomas tus actividades el mismo día.' },
+  { q: '¿Quién realiza los tratamientos?', a: `La ${site.doctor} y personal médico capacitado, siguiendo protocolos de higiene y seguridad clínica.` },
+  { q: '¿Atienden sin cita?', a: 'Atendemos solo con cita, de lunes a viernes de 10:00 a 18:00 h y sábados de 10:00 a 14:00 h.' },
+  { q: '¿Dónde están?', a: `${site.address.street}, ${site.address.colony}, C.P. ${site.address.zip}, Mazatlán, Sinaloa.` },
+];
+---
+<Base>
+  <!-- HERO -->
+  <section class="hero">
+    <div class="wrap hgrid">
+      <div class="hcopy">
+        <span class="eyebrow">Medicina estética · Palos Prietos, Mazatlán</span>
+        <h1>Clínica Estética en <em>Mazatlán</em></h1>
+        <p class="lead">Rejuvenecimiento facial sin cirugía, armonización natural y cuidado avanzado de la piel con la {site.doctor}.</p>
+        <div class="hbtns">
+          <a class="btn btn-primary" href={site.whatsapp} target="_blank" rel="noopener"><Icon name="wa" /> Agendar cita</a>
+          <a class="btn btn-ghost" href="/tratamientos/">Ver tratamientos <Icon name="arrow" /></a>
+        </div>
+        <dl class="stats">
+          <div><dt>$500 MXN</dt><dd>Valoración abonable</dd></div>
+          <div><dt>Lun – Sáb</dt><dd>Atención con cita</dd></div>
+          <div><dt>{site.phone}</dt><dd>Palos Prietos</dd></div>
+        </dl>
+      </div>
+      <div class="hvisual">
+        <Photo src={site.img.hero} alt={`${site.doctor}, Clínica Iuvene Mazatlán`} ratio="4/5" eager class="hphoto" />
+        <div class="float f1"><Icon name="shield" /> <span><strong>Valoración médica previa</strong> $500 MXN abonable</span></div>
+        <div class="float f2"><span class="dot"></span> <span><strong>{site.doctor}</strong><br />Medicina estética</span></div>
+      </div>
+    </div>
+  </section>
+
+  <div class="marquee" aria-hidden="true">
+    <div class="track">{[...marquee, ...marquee].map((m) => <span>{m}<i>✦</i></span>)}</div>
+  </div>
+
+  <!-- ESPECIALIDADES -->
+  <section class="section">
+    <div class="wrap">
+      <div class="head2 reveal">
+        <div>
+          <span class="eyebrow">Nuestras especialidades</span>
+          <h2>Rejuvenecimiento y Armonización Facial en <em>Mazatlán</em></h2>
+        </div>
+        <p class="lead">Cada plan se diseña después de una valoración médica, para lograr resultados armónicos, sutiles y seguros.</p>
+      </div>
+      <div class="grid spec">
+        {specialties.map((s) => (
+          <a class="scard reveal" href={s.href}>
+            <Photo src={s.img} alt={s.title} ratio="4/3" />
+            <div class="sbody">
+              <h3>{s.title}</h3>
+              <p>{s.text}</p>
+              <span class="more">Ver tratamiento <Icon name="arrow" size={16} /></span>
+            </div>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- TOXINA -->
+  <section class="section bg-ink tox">
+    <div class="wrap tgrid">
+      <div class="reveal">
+        <span class="eyebrow">Toxina botulínica</span>
+        <h2>Toxina Botulínica (Bótox) en <em>Mazatlán</em></h2>
+        <p class="tlead">{toxina.intro[0]}</p>
+        <div class="tfacts">
+          {toxina.facts!.map((f) => <div><strong>{f.value}</strong><span>{f.label}</span></div>)}
+        </div>
+        <a class="btn btn-light" href="/rejuvenecimiento-con-toxina-botulinica/">Ver protocolos y cuidados <Icon name="arrow" /></a>
+      </div>
+      <div class="protos reveal">
+        {toxina.extra![0].items.map((p, i) => {
+          const [name, ...rest] = p.split(':');
+          return (
+            <div class="proto">
+              <span class="pn">0{i + 1}</span>
+              <div><h3>{name}</h3><p>{rest.join(':').trim()}</p></div>
+            </div>
+          );
+        })}
+        <p class="brands">Bótox · Xeomin · Dysport</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROTOCOLOS -->
+  <section class="section" id="tratamientos">
+    <div class="wrap">
+      <div class="center reveal">
+        <span class="eyebrow">Medicina Estética · 8 protocolos</span>
+        <h2>Tratamientos de Medicina Estética: HIFU, Hilos PDO y <em>Faciales</em></h2>
+        <h3 class="grp">Rejuvenecimiento, Rellenos y Lifting sin Cirugía</h3>
+      </div>
+      <div class="grid tgrid4">{facial.map((t, i) => <TreatmentCard t={t} index={i} />)}</div>
+
+      <div class="center reveal" style="margin-top:5rem">
+        <h3 class="grp">Limpieza Facial, Peeling y Cuidado de la Piel</h3>
+      </div>
+      <div class="grid tgrid4">
+        {piel.map((t, i) => <TreatmentCard t={t} index={i} />)}
+        <a class="card tcta" href={site.whatsapp} target="_blank" rel="noopener">
+          <Icon name="chat" size={28} />
+          <h3>¿Cuál es ideal para ti?</h3>
+          <p>Te orientamos por WhatsApp antes de tu valoración.</p>
+        </a>
+      </div>
+
+      <div class="cats reveal">
+        {categories.map((c) => (
+          <a href={`/tratamientos/#${c.id}`} class="cat">
+            <span>{c.name}</span><em>{byCategory(c.id).length} tratamientos</em>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- TESTIMONIOS -->
+  <section class="section">
+    <div class="wrap tsgrid">
+      <div class="reveal">
+        <span class="eyebrow">Experiencias reales</span>
+        <h2>Testimonios Reales de Pacientes en <em>Mazatlán</em></h2>
+        <p class="lead">Escucha en voz propia cómo es la atención médica y los resultados naturales en Clínica Iuvene.</p>
+        <a class="btn btn-ghost" href="/testimonios/">Ver página de testimonios <Icon name="arrow" /></a>
+      </div>
+      {testimonials.map((t) => (
+        <a class="vcard reveal" href="/testimonios/">
+          <Photo src={t.img} alt={`Testimonio de ${t.name}`} ratio="3/4">
+            <span class="play"><Icon name="play" size={22} /></span>
+            <span class="dur">{t.duration}</span>
+          </Photo>
+          <h3>{t.name}</h3>
+          <p>{t.text}</p>
+        </a>
+      ))}
+    </div>
+  </section>
+
+  <!-- CLINICA -->
+  <section class="section bg-sand">
+    <div class="wrap cgrid">
+      <Photo src={site.img.fachada} alt="Fachada de Clínica Iuvene en Palos Prietos, Mazatlán" ratio="4/3" class="reveal" />
+      <div class="reveal">
+        <span class="eyebrow">La clínica</span>
+        <h2>Dra. Mildred Sánchez: Medicina Estética en <em>Mazatlán</em></h2>
+        <p class="lead">Atiende la {site.doctor} con un equipo enfocado en la salud y el bienestar, con resultados naturales que respetan los rasgos de cada paciente.</p>
+        <ul class="pillars">
+          <li><Icon name="shield" size={24} /><div><h3>Valoración médica previa ($500 MXN)</h3><p>Se revisan piel, proporciones y objetivos antes de cualquier procedimiento. El costo se abona al 100 % si decides tratarte en la clínica.</p></div></li>
+          <li><Icon name="spark" size={24} /><div><h3>Tecnología y productos médicos</h3><p>HIFU, láser Hollywood Peel, bioestimuladores, ácido hialurónico e hilos PDO reabsorbibles.</p></div></li>
+          <li><Icon name="heart" size={24} /><div><h3>Acompañamiento</h3><p>Atención directa por WhatsApp antes y después de cada cita.</p></div></li>
+        </ul>
+        <a class="btn btn-ghost" href="/nosotros/">Nosotros <Icon name="arrow" /></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- BLOG -->
+  <section class="section">
+    <div class="wrap">
+      <div class="head2 reveal">
+        <div><span class="eyebrow">Blog</span><h2>Blog</h2></div>
+        <a class="btn btn-ghost" href="/blog/">Ver todos los artículos <Icon name="arrow" /></a>
+      </div>
+      <div class="grid blog3">
+        {latest.map((p) => (
+          <a class="card post reveal" href={p.path}>
+            <time datetime={p.date}>{new Date(p.date + 'T12:00').toLocaleDateString('es-MX', { day: 'numeric', month: 'long', year: 'numeric' })}</time>
+            <h3>{p.title}</h3>
+            <p>{p.excerpt}</p>
+            <span class="more">Leer <Icon name="arrow" size={16} /></span>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="section bg-sand">
+    <div class="wrap fgrid">
+      <div class="reveal">
+        <h2>Preguntas frecuentes</h2>
+      </div>
+      <Faqs faqs={faqs} />
+    </div>
+  </section>
+
+  <Visit />
+</Base>
+
+<style>
+  .hero { padding: clamp(3rem, 6vw, 5.5rem) 0 clamp(3.5rem, 6vw, 5rem); background: radial-gradient(900px 520px at 90% 10%, var(--blush), transparent 65%), radial-gradient(600px 400px at 0% 100%, #e9f4f3, transparent 70%), var(--ivory); overflow: hidden; }
+  .hgrid { display: grid; grid-template-columns: 1.1fr .9fr; gap: 4rem; align-items: center; }
+  .hcopy h1 { max-width: 13ch; }
+  .hbtns { display: flex; flex-wrap: wrap; gap: .8rem; margin: 2rem 0 2.8rem; }
+  .stats { display: grid; grid-template-columns: repeat(3, auto); gap: 2rem; margin: 0; padding-top: 2rem; border-top: 1px solid var(--line); }
+  .stats div { margin: 0; }
+  .stats dt { font: 400 1.45rem/1.1 var(--serif); }
+  .stats dd { margin: .3rem 0 0; font-size: .85rem; color: var(--muted); }
+  .hvisual { position: relative; }
+  .hvisual :global(.hphoto) { border-radius: 260px 260px var(--radius) var(--radius); box-shadow: var(--shadow); }
+  .float { position: absolute; display: flex; align-items: center; gap: .7rem; background: rgba(255,255,255,.94); backdrop-filter: blur(8px); border: 1px solid var(--line); border-radius: 18px; padding: .9rem 1.1rem; font-size: .85rem; box-shadow: var(--shadow); max-width: 250px; line-height: 1.35; }
+  .float :global(svg) { color: var(--clay); flex: none; }
+  .f1 { left: -2.5rem; bottom: 18%; }
+  .f2 { right: -1rem; top: 12%; }
+  .dot { width: 10px; height: 10px; border-radius: 50%; background: #5bb37a; box-shadow: 0 0 0 4px #dff2e5; flex: none; }
+
+  .marquee { background: var(--ink); color: var(--blush); overflow: hidden; padding: 1.1rem 0; }
+  .track { display: flex; gap: 2.5rem; width: max-content; animation: mq 50s linear infinite; font: italic 400 1.35rem/1 var(--serif); white-space: nowrap; }
+  .track i { font-style: normal; color: var(--clay); margin-left: 2.5rem; font-size: .9rem; }
+  @keyframes mq { to { transform: translateX(-50%); } }
+  @media (prefers-reduced-motion: reduce) { .track { animation: none; } }
+
+  .head2 { display: flex; justify-content: space-between; align-items: end; gap: 2rem; margin-bottom: 3rem; flex-wrap: wrap; }
+  .head2 h2 { margin: 0; max-width: 22ch; }
+  .grp { text-align: center; font-size: 1.5rem; margin: 1.5rem 0 0; color: var(--mocha); }
+  .head2 .lead { margin: 0; max-width: 42ch; }
+  .spec { grid-template-columns: repeat(3, 1fr); }
+  .scard { text-decoration: none; background: var(--white); border-radius: var(--radius); overflow: hidden; border: 1px solid var(--line); transition: transform .3s, box-shadow .3s; }
+  .scard:hover { transform: translateY(-6px); box-shadow: var(--shadow); }
+  .scard :global(.photo) { border-radius: 0; }
+  .scard :global(img) { transition: transform .8s; }
+  .scard:hover :global(img) { transform: scale(1.05); }
+  .sbody { padding: 1.7rem; }
+  .sbody p { color: var(--muted); font-size: .96rem; }
+  .more { display: inline-flex; align-items: center; gap: .4rem; font-weight: 700; font-size: .85rem; color: var(--mocha); }
+
+  .tox { background: radial-gradient(700px 400px at 100% 0%, #3a1f4d, transparent 70%), var(--ink); }
+  .tox .eyebrow { color: var(--blush); }
+  .tox h2 em { color: var(--blush); }
+  .tgrid { display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; align-items: center; }
+  .tlead { color: #d8cde2; font-size: 1.1rem; }
+  .tfacts { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; margin: 2rem 0 2.4rem; }
+  .tfacts div { border-top: 1px solid rgba(255,255,255,.18); padding-top: .9rem; }
+  .tfacts strong { display: block; font: 400 1.35rem/1.1 var(--serif); color: #fff; }
+  .tfacts span { font-size: .78rem; color: #b3a6c0; }
+  .protos { display: grid; gap: 1rem; }
+  .proto { display: flex; gap: 1.3rem; padding: 1.6rem; border-radius: var(--radius); background: rgba(255,255,255,.05); border: 1px solid rgba(255,255,255,.1); }
+  .proto h3 { color: #fff; margin-bottom: .3rem; }
+  .proto p { color: #cfc3da; margin: 0; font-size: .95rem; }
+  .pn { font: italic 400 1.1rem/1 var(--serif); color: var(--clay); padding-top: .3rem; }
+  .brands { text-align: center; letter-spacing: .3em; text-transform: uppercase; font-size: .75rem; color: #a497b2; margin-top: .5rem; }
+
+  .tgrid4 { grid-template-columns: repeat(4, 1fr); margin-top: 2.5rem; }
+  .tcta { background: var(--clay) !important; color: #fff; border-color: var(--clay) !important; display: flex !important; flex-direction: column; gap: .6rem; }
+  .tcta p { color: #f6e9fb; font-size: .95rem; }
+  .tcta h3 { margin: .6rem 0 0; }
+  .cats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; margin-top: 4rem; }
+  .cat { text-decoration: none; padding: 1.4rem 1.5rem; border-radius: 18px; background: var(--sand); display: flex; flex-direction: column; gap: .3rem; transition: background .2s; }
+  .cat:hover { background: var(--blush); }
+  .cat span { font: 400 1.25rem/1.2 var(--serif); }
+  .cat em { font-style: normal; font-size: .82rem; color: var(--muted); }
+
+  .steps { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.5rem; counter-reset: s; }
+  .steps li { background: var(--ivory); border-radius: var(--radius); padding: 2rem 1.7rem; position: relative; }
+  .sn { display: grid; place-items: center; width: 48px; height: 48px; border-radius: 50%; background: var(--ink); color: var(--ivory); font: italic 400 1.2rem/1 var(--serif); margin-bottom: 1.4rem; }
+  .steps p { color: var(--muted); font-size: .95rem; margin: 0; }
+
+  .tsgrid { display: grid; grid-template-columns: 1.1fr .8fr .8fr; gap: 2rem; align-items: center; }
+  .vcard { text-decoration: none; }
+  .vcard h3 { margin: 1.1rem 0 .3rem; }
+  .vcard p { color: var(--muted); font-size: .93rem; }
+  .play { position: absolute; inset: 0; margin: auto; width: 68px; height: 68px; border-radius: 50%; background: rgba(255,255,255,.92); display: grid; place-items: center; color: var(--ink); transition: transform .25s; }
+  .vcard:hover .play { transform: scale(1.1); }
+  .dur { position: absolute; left: 1rem; bottom: 1rem; background: rgba(29,17,40,.75); color: #fff; font-size: .78rem; font-weight: 700; padding: .3rem .65rem; border-radius: 999px; }
+
+  .cgrid { display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; align-items: center; }
+  .pillars { list-style: none; padding: 0; margin: 2rem 0; display: grid; gap: 1.5rem; }
+  .pillars li { display: flex; gap: 1.1rem; }
+  .pillars :global(svg) { color: var(--clay); flex: none; margin-top: .2rem; }
+  .pillars h3 { font-size: 1.2rem; margin-bottom: .2rem; }
+  .pillars p { color: var(--muted); margin: 0; font-size: .95rem; }
+
+  .blog3 { grid-template-columns: repeat(3, 1fr); }
+  .post time { font-size: .78rem; letter-spacing: .14em; text-transform: uppercase; color: var(--clay); font-weight: 700; }
+  .post h3 { margin: .9rem 0 .6rem; }
+  .post p { color: var(--muted); font-size: .95rem; }
+
+  .fgrid { display: grid; grid-template-columns: .8fr 1.2fr; gap: 4rem; align-items: start; }
+
+  @media (max-width: 1040px) {
+    .tgrid4, .cats { grid-template-columns: repeat(2, 1fr); }
+    .steps { grid-template-columns: repeat(2, 1fr); }
+    .tsgrid { grid-template-columns: 1fr 1fr; }
+    .tsgrid > div:first-child { grid-column: 1 / -1; }
+  }
+  @media (max-width: 900px) {
+    .hgrid, .tgrid, .cgrid, .fgrid { grid-template-columns: 1fr; gap: 3rem; }
+    .hvisual { max-width: 440px; margin-inline: auto; width: 100%; }
+    .f1 { left: -.5rem; } .f2 { right: -.5rem; }
+    .spec, .blog3 { grid-template-columns: 1fr; }
+    .tfacts { grid-template-columns: repeat(2, 1fr); }
+  }
+  @media (max-width: 560px) {
+    .stats { grid-template-columns: 1fr 1fr; gap: 1.2rem; }
+    .stats div:last-child { grid-column: 1 / -1; }
+    .tgrid4, .cats, .steps { grid-template-columns: 1fr; }
+    .float { font-size: .78rem; padding: .7rem .85rem; max-width: 200px; }
+  }
+</style>

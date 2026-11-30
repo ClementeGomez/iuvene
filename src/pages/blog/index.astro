@@ -1,0 +1,40 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+import Photo from '../../components/Photo.astro';
+import Icon from '../../components/Icon.astro';
+import { posts } from '../../data/posts';
+const fmt = (d: string) => new Date(d + 'T12:00').toLocaleDateString('es-MX', { day: 'numeric', month: 'long', year: 'numeric' });
+const sorted = [...posts].sort((a, b) => (b.updated ?? b.date).localeCompare(a.updated ?? a.date));
+---
+<Base title="Blog de medicina estética | Clínica Iuvene Mazatlán" description="Guías de la Dra. Mildred Sánchez sobre toxina botulínica, hilos PDO, cuidados y tratamientos faciales en Mazatlán.">
+  <PageHero eyebrow="Blog" title="Blog" crumbs={[{ href: '/blog/', label: 'Blog' }]} />
+  <section class="section tight">
+    <div class="wrap grid bl">
+      {sorted.map((p, i) => (
+        <a class:list={['card bpost', { big: i === 0 }]} href={p.path}>
+          {p.img && <Photo src={p.img} alt={p.title} ratio={i === 0 ? '16/9' : '16/10'} />}
+          <div class="bb">
+            <time datetime={p.date}>{fmt(p.date)}</time>
+            <h2>{p.title}</h2>
+            <p>{p.excerpt}</p>
+            <span class="more">Leer artículo <Icon name="arrow" size={16} /></span>
+          </div>
+        </a>
+      ))}
+    </div>
+  </section>
+</Base>
+<style>
+  .bl { grid-template-columns: repeat(3, 1fr); }
+  .bpost { padding: 0; overflow: hidden; display: flex !important; flex-direction: column; }
+  .bpost :global(.photo) { border-radius: 0; }
+  .bb { padding: 1.6rem; display: flex; flex-direction: column; flex: 1; }
+  .big { grid-column: span 2; grid-row: span 2; }
+  .big h2 { font-size: 2.2rem; }
+  h2 { font-size: 1.4rem; margin: .7rem 0 .5rem; }
+  time { font-size: .75rem; letter-spacing: .14em; text-transform: uppercase; color: var(--clay); font-weight: 700; }
+  p { color: var(--muted); font-size: .95rem; flex: 1; }
+  .more { display: inline-flex; align-items: center; gap: .4rem; font-weight: 700; font-size: .85rem; color: var(--mocha); }
+  @media (max-width: 900px) { .bl { grid-template-columns: 1fr; } .big { grid-column: auto; grid-row: auto; } }
+</style>

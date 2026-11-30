@@ -1,0 +1,115 @@
+---
+import { site, nav } from '../data/site';
+import Logo from './Logo.astro';
+import Icon from './Icon.astro';
+import { categories, byCategory } from '../data/treatments';
+const path = Astro.url.pathname;
+---
+<header class="hdr" id="top">
+  <div class="topbar">
+    <div class="wrap tb">
+      <span class="addr"><Icon name="pin" size={14} /> {site.address.street}, Palos Prietos</span>
+      <span class="hide-s"><Icon name="clock" size={14} /> L–V 10–18 h · Sáb 10–14 h · Solo con cita</span>
+      <a href={site.tel}><Icon name="phone" size={14} /> {site.phone}</a>
+    </div>
+  </div>
+  <div class="bar">
+    <div class="wrap row">
+      <Logo />
+      <nav class="nav" aria-label="Principal">
+        {nav.map((n) => n.href === '/tratamientos/' ? (
+          <div class="dd">
+            <a href={n.href} class="ddt" aria-haspopup="true" aria-current={path.startsWith(n.href) ? 'page' : undefined}>{n.label} <svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"><path d="M1 3l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></a>
+            <div class="mega" role="menu">
+              <div class="wrap mg">
+                {categories.map((c) => (
+                  <div class="mc">
+                    <a class="mh" href={`/tratamientos/#${c.id}`}>{c.name} <em>{byCategory(c.id).length}</em></a>
+                    <ul>{byCategory(c.id).map((t) => <li><a href={`/${t.slug}/`} aria-current={path === `/${t.slug}/` ? 'page' : undefined}>{t.name}</a></li>)}</ul>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </div>
+        ) : <a href={n.href} aria-current={path.startsWith(n.href) ? 'page' : undefined}>{n.label}</a>)}
+      </nav>
+      <a class="btn btn-primary cta" href={site.whatsapp} target="_blank" rel="noopener"><Icon name="wa" /> Agendar cita</a>
+      <button class="burger" aria-label="Abrir menú" aria-expanded="false" aria-controls="drawer"><Icon name="menu" size={26} /></button>
+    </div>
+  </div>
+  <div class="drawer" id="drawer" hidden>
+    <nav aria-label="Móvil">
+      <a href="/">Inicio</a>
+      {nav.map((n) => n.href === '/tratamientos/' ? (
+        <details class="mdd">
+          <summary>{n.label}</summary>
+          <a class="all" href="/tratamientos/">Ver todos los tratamientos →</a>
+          {categories.map((c) => (
+            <details class="mcat">
+              <summary>{c.name} <em>{byCategory(c.id).length}</em></summary>
+              <ul>{byCategory(c.id).map((t) => <li><a href={`/${t.slug}/`}>{t.name}</a></li>)}</ul>
+            </details>
+          ))}
+        </details>
+      ) : <a href={n.href}>{n.label}</a>)}
+    </nav>
+    <a class="btn btn-clay" href={site.whatsapp} target="_blank" rel="noopener"><Icon name="wa" /> Agendar por WhatsApp</a>
+    <a class="btn btn-ghost" href={site.tel}><Icon name="phone" /> {site.phone}</a>
+  </div>
+</header>
+<script>
+  const b = document.querySelector<HTMLButtonElement>('.burger');
+  const d = document.getElementById('drawer');
+  b?.addEventListener('click', () => {
+    const open = b.getAttribute('aria-expanded') === 'true';
+    b.setAttribute('aria-expanded', String(!open));
+    if (d) d.hidden = open;
+    document.body.style.overflow = open ? '' : 'hidden';
+  });
+</script>
+<style>
+  .hdr { position: sticky; top: 0; z-index: 50; }
+  .topbar { background: #095f5a; color: #e6f4f3; font-size: .8rem; }
+  .tb { display: flex; justify-content: space-between; gap: 1rem; padding: .5rem 0; }
+  .tb span, .tb a { display: inline-flex; align-items: center; gap: .4rem; text-decoration: none; }
+  .bar { background: var(--mocha); border-bottom: 3px solid var(--clay); }
+  .row { display: flex; align-items: center; gap: 2rem; padding: .9rem 0; }
+  .nav { display: flex; gap: 1.6rem; margin-left: auto; }
+  .nav a { text-decoration: none; font-weight: 600; font-size: .93rem; color: #fff; position: relative; }
+  .nav a::after { content: ''; position: absolute; left: 0; bottom: -6px; width: 0; height: 1.5px; background: #fff; transition: width .25s; }
+  .nav a:hover::after, .nav a[aria-current]::after { width: 100%; }
+  .cta { padding: .8rem 1.25rem; font-size: .88rem; }
+  .nav { align-items: center; }
+  .ddt { display: inline-flex !important; align-items: center; gap: .35rem; }
+  .dd:hover .ddt svg, .dd:focus-within .ddt svg { transform: rotate(180deg); }
+  .ddt svg { transition: transform .2s; }
+  .mega { position: absolute; left: 0; right: 0; top: 100%; background: #fff; border-top: 3px solid var(--clay); box-shadow: 0 30px 60px -30px rgba(29,17,40,.35); opacity: 0; visibility: hidden; transform: translateY(8px); transition: opacity .2s, transform .2s, visibility .2s; }
+  .dd:hover .mega, .dd:focus-within .mega { opacity: 1; visibility: visible; transform: none; }
+  .bar { position: relative; }
+  .mg { display: grid; grid-template-columns: repeat(4, 1fr); gap: 2rem; padding: 2rem 0 2.2rem; }
+  .nav .mega a { color: var(--ink); font-weight: 500; font-size: .9rem; }
+  .nav .mega a::after { display: none; }
+  .nav .mega a:hover, .nav .mega a[aria-current] { color: var(--clay); }
+  .nav .mega .mh { display: flex; justify-content: space-between; font: 400 1.2rem/1.2 var(--serif); color: var(--mocha); padding-bottom: .7rem; margin-bottom: .6rem; border-bottom: 1px solid var(--line); }
+  .mh em { font: 700 .72rem/1.6 var(--sans); font-style: normal; color: var(--clay); }
+  .mc ul { list-style: none; margin: 0; padding: 0; display: grid; gap: .45rem; }
+  .mdd > summary, .mcat > summary { cursor: pointer; list-style: none; display: flex; justify-content: space-between; align-items: center; }
+  .mdd > summary::-webkit-details-marker, .mcat > summary::-webkit-details-marker { display: none; }
+  .mdd > summary { font: 400 2rem/1.1 var(--serif); padding: .55rem 0; border-bottom: 1px solid var(--line); }
+  .mdd > summary::after, .mcat > summary::after { content: '+'; font: 300 1.6rem/1 var(--sans); color: var(--clay); transition: transform .2s; }
+  .mdd[open] > summary::after, .mcat[open] > summary::after { transform: rotate(45deg); }
+  .mdd .all { display: block; font: 700 .9rem var(--sans) !important; color: var(--clay); padding: .9rem 0 .4rem !important; border: 0 !important; }
+  .mcat > summary { font: 600 1.05rem/1.3 var(--sans); padding: .8rem 0; border-bottom: 1px solid var(--line); color: var(--mocha); }
+  .mcat em { font-style: normal; font-size: .78rem; color: var(--muted); margin-left: auto; margin-right: .8rem; }
+  .mcat ul { list-style: none; margin: 0; padding: .4rem 0 .8rem .8rem; display: grid; }
+  .drawer .mcat ul a { font: 500 1rem/1.3 var(--sans); border: 0; padding: .45rem 0; display: block; }
+  .burger { display: none; margin-left: auto; background: none; border: 0; color: #fff; cursor: pointer; padding: .3rem; }
+  .drawer { position: fixed; inset: 0; top: 0; background: var(--ivory); padding: 8rem 1.5rem 2rem; display: flex; flex-direction: column; gap: 1rem; z-index: -1; overflow: auto; }
+  .drawer[hidden] { display: none; }
+  .drawer nav { display: flex; flex-direction: column; margin-bottom: 1rem; }
+  .drawer nav a { font: 400 2rem/1.1 var(--serif); text-decoration: none; padding: .55rem 0; border-bottom: 1px solid var(--line); }
+  .drawer .btn { justify-content: center; }
+  @media (max-width: 1040px) { .nav, .cta { display: none; } .burger { display: block; } }
+  @media (max-width: 720px) { .hide-s { display: none !important; } .tb { justify-content: space-between; white-space: nowrap; } }
+  @media (max-width: 420px) { .addr { font-size: .72rem; } }
+</style>

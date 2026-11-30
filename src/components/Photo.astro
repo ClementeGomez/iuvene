@@ -1,0 +1,9 @@
+---
+// Imagen con fondo degradado de respaldo (si la imagen remota no carga, queda el degradado)
+interface Props { src?: string; alt: string; class?: string; ratio?: string; eager?: boolean }
+const { src, alt, class: cls, ratio = '4/5', eager = false } = Astro.props;
+---
+<div class:list={['photo', cls, { 'no-img': !src }]} style={`aspect-ratio:${ratio}`}>
+  {src && <img src={src} alt={alt} loading={eager ? 'eager' : 'lazy'} decoding="async" onerror="this.parentElement.classList.add('no-img')" />}
+  <slot />
+</div>
